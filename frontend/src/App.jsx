@@ -1,15 +1,20 @@
 import './App.css'
-import HeroSection from './components/HeroSection.jsx'
-import WorkersSection from './components/WorkersSection.jsx'
-import EquipmentSection from './components/EquipmentSection.jsx'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import Header from './components/Header.jsx'
+import LandingPage from './pages/LandingPage.jsx'
+import LoginPage from './pages/LoginPage.jsx'
+import Footer from './components/Footer.jsx'
 
 function App() {
   return (
-    <main className="landing-page">
-      <HeroSection />
-      <WorkersSection />
-      <EquipmentSection />
-    </main>
+    <Router>
+      <Header />
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/login" element={<LoginPage />} />
+      </Routes>
+      <Footer />
+    </Router>
   )
 }
 
